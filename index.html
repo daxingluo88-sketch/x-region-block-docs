@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>X Region Block - 使用帮助</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        :root {
+            --bg-page: #f0f2f5;
+            --bg-card: #ffffff;
+            --bg-hero-start: #1B4332;
+            --bg-hero-end: #2D6A4F;
+            --accent: #2D6A4F;
+            --accent-light: #40916C;
+            --text-primary: #1B4332;
+            --text-secondary: #52796F;
+            --text-hero: #ffffff;
+            --border-light: #D8E8DF;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            background: var(--bg-page);
+            color: var(--text-primary);
+            line-height: 1.6;
+        }
+
+        /* 隐藏 Google 翻译原生 UI */
+        .skiptranslate iframe,
+        #google_translate_element { display: none !important; }
+        body { top: 0 !important; }
+
+        /* 翻译栏 */
+        .translate-bar {
+            background: var(--bg-hero-start);
+            padding: 8px 20px;
+            display: flex;
+            justify-content: flex-end;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .lang-select {
+            font-size: 13px;
+            padding: 5px 10px;
+            border-radius: 4px;
+            border: 1px solid var(--accent-light);
+            background: var(--bg-hero-start);
+            color: #eaeaea;
+            cursor: pointer;
+            outline: none;
+        }
+
+        .lang-select:hover { border-color: var(--accent); }
+
+        /* Hero */
+        .hero {
+            background: linear-gradient(135deg, var(--bg-hero-start), var(--bg-hero-end));
+            color: var(--text-hero);
+            padding: 48px 20px;
+            text-align: center;
+        }
+
+        .hero-icon {
+            width: 72px;
+            height: 72px;
+            border-radius: 16px;
+            margin-bottom: 16px;
+            box-shadow: 0 4px 16px rgba(0,0,0,0.2);
+        }
+
+        .hero h1 {
+            font-size: 28px;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .hero p {
+            font-size: 16px;
+            opacity: 0.85;
+        }
+
+        /* 主内容区 */
+        .container {
+            max-width: 760px;
+            margin: 0 auto;
+            padding: 24px 16px;
+        }
+
+        /* 卡片 */
+        .card {
+            background: var(--bg-card);
+            border-radius: 12px;
+            padding: 28px;
+            margin-bottom: 20px;
+            box-shadow: 0 1px 4px rgba(0,0,0,0.06);
+            border: 1px solid var(--border-light);
+        }
+
+        .card h2 {
+            font-size: 20px;
+            color: var(--accent);
+            margin-bottom: 16px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid var(--border-light);
+        }
+
+        .card h3 {
+            font-size: 16px;
+            color: var(--text-primary);
+            margin: 16px 0 8px;
+        }
+
+        /* 特性列表 */
+        .feature-list {
+            list-style: none;
+            padding: 0;
+        }
+
+        .feature-list li {
+            padding: 8px 0 8px 28px;
+            position: relative;
+            font-size: 15px;
+        }
+
+        .feature-list li::before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            color: var(--accent);
+            font-weight: 700;
+            font-size: 16px;
+        }
+
+        /* 步骤 */
+        .steps {
+            counter-reset: step;
+            padding: 0;
+            list-style: none;
+        }
+
+        .steps li {
+            counter-increment: step;
+            padding: 12px 0 12px 48px;
+            position: relative;
+            font-size: 15px;
+        }
+
+        .steps li::before {
+            content: counter(step);
+            position: absolute;
+            left: 0;
+            top: 10px;
+            width: 32px;
+            height: 32px;
+            background: var(--accent);
+            color: #fff;
+            border-radius: 50%;
+            font-size: 14px;
+            font-weight: 700;
+            text-align: center;
+            line-height: 32px;
+        }
+
+        /* 功能表格 */
+        .shortcut-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 12px;
+        }
+
+        .shortcut-table th {
+            background: var(--bg-hero-start);
+            color: #fff;
+            font-size: 13px;
+            font-weight: 600;
+            padding: 10px 14px;
+            text-align: left;
+        }
+
+        .shortcut-table th:first-child { border-radius: 8px 0 0 0; }
+        .shortcut-table th:last-child { border-radius: 0 8px 0 0; }
+
+        .shortcut-table td {
+            padding: 10px 14px;
+            font-size: 14px;
+            border-bottom: 1px solid var(--border-light);
+        }
+
+        .shortcut-table tr:hover td {
+            background: #f8f9fb;
+        }
+
+        .badge {
+            display: inline-block;
+            background: var(--accent);
+            color: #fff;
+            font-size: 12px;
+            padding: 2px 8px;
+            border-radius: 10px;
+            font-weight: 600;
+        }
+
+        /* FAQ */
+        .faq-item {
+            border-bottom: 1px solid var(--border-light);
+            padding: 16px 0;
+        }
+
+        .faq-item:last-child { border-bottom: none; }
+
+        .faq-q {
+            font-weight: 600;
+            color: var(--text-primary);
+            margin-bottom: 6px;
+            font-size: 15px;
+        }
+
+        .faq-a {
+            color: var(--text-secondary);
+            font-size: 14px;
+            line-height: 1.7;
+        }
+
+        /* Footer */
+        .footer {
+            text-align: center;
+            padding: 24px 20px;
+            color: var(--text-secondary);
+            font-size: 13px;
+        }
+
+        .footer a {
+            color: var(--accent);
+            text-decoration: none;
+        }
+
+        .footer a:hover { text-decoration: underline; }
+
+        /* 响应式 */
+        @media (max-width: 600px) {
+            .hero { padding: 32px 16px; }
+            .hero h1 { font-size: 22px; }
+            .card { padding: 20px 16px; }
+            .container { padding: 16px 12px; }
+        }
+    </style>
+</head>
+<body>
+
+<!-- 翻译栏 -->
+<div class="translate-bar">
+    <select id="langSelect" class="lang-select">
+        <option value="zh-CN">中文（简体）</option>
+        <option value="zh-TW">中文（繁體）</option>
+        <option value="en">English</option>
+        <option value="ja">日本語</option>
+        <option value="ko">한국어</option>
+        <option value="fr">Français</option>
+        <option value="de">Deutsch</option>
+        <option value="es">Español</option>
+        <option value="pt-BR">Português (Brasil)</option>
+        <option value="pt-PT">Português (Portugal)</option>
+        <option value="it">Italiano</option>
+        <option value="ru">Русский</option>
+        <option value="ar">العربية</option>
+        <option value="hi">हिन्दी</option>
+        <option value="th">ไทย</option>
+        <option value="vi">Tiếng Việt</option>
+        <option value="id">Bahasa Indonesia</option>
+        <option value="ms">Bahasa Melayu</option>
+        <option value="fil">Filipino</option>
+        <option value="nl">Nederlands</option>
+        <option value="pl">Polski</option>
+        <option value="tr">Türkçe</option>
+        <option value="sv">Svenska</option>
+        <option value="no">Norsk</option>
+        <option value="da">Dansk</option>
+        <option value="fi">Suomi</option>
+        <option value="el">Ελληνικά</option>
+        <option value="cs">Čeština</option>
+        <option value="sk">Slovenčina</option>
+        <option value="hu">Magyar</option>
+        <option value="ro">Română</option>
+        <option value="bg">Български</option>
+        <option value="uk">Українська</option>
+        <option value="he">עברית</option>
+        <option value="fa">فارسی</option>
+        <option value="ur">اردو</option>
+        <option value="bn">বাংলা</option>
+        <option value="ta">தமிழ்</option>
+        <option value="te">తెలుగు</option>
+        <option value="mr">मराठी</option>
+        <option value="gu">ગુજરાતી</option>
+        <option value="kn">ಕನ್ನಡ</option>
+        <option value="ml">മലയാളം</option>
+        <option value="ca">Català</option>
+        <option value="hr">Hrvatski</option>
+        <option value="sr">Српски</option>
+        <option value="sl">Slovenščina</option>
+        <option value="et">Eesti</option>
+        <option value="lv">Latviešu</option>
+        <option value="lt">Lietuvių</option>
+        <option value="af">Afrikaans</option>
+        <option value="sw">Kiswahili</option>
+        <option value="am">አማርኛ</option>
+    </select>
+</div>
+
+<!-- Hero -->
+<div class="hero">
+    <img src="../icons/icon128.png" alt="X Region Block" class="hero-icon">
+    <h1>X Region Block</h1>
+    <p>按账户所在地过滤推文，净化你的时间线</p>
+</div>
+
+<!-- 主内容 -->
+<div class="container">
+
+    <!-- 简介 -->
+    <div class="card">
+        <h2>扩展简介</h2>
+        <p>X Region Block 是一款 X/Twitter 时间线过滤工具。它会自动检测每条推文发布者的账户所在地，如果该地区在你设置的屏蔽列表中，推文将被自动过滤。</p>
+        <ul class="feature-list" style="margin-top:16px;">
+            <li>支持按大洲、子区域选择屏蔽国家</li>
+            <li>三种过滤模式：完全隐藏 / 占位符 / 模糊效果</li>
+            <li>智能限流保护，自动调节查询速率</li>
+            <li>本地持久化缓存，已查询用户无需重复请求</li>
+            <li>只处理可视区域内的推文，不浪费资源</li>
+            <li>支持中英文界面，自动跟随浏览器语言</li>
+        </ul>
+    </div>
+
+    <!-- 设置步骤 -->
+    <div class="card">
+        <h2>快速上手</h2>
+        <ol class="steps">
+            <li>点击浏览器工具栏的扩展图标，打开控制面板</li>
+            <li>确保右上角的主开关处于「已启用」状态</li>
+            <li>切换到「地区」标签页，勾选你想要屏蔽的国家或地区</li>
+            <li>切换到「设置」标签页，选择你喜欢的过滤模式</li>
+            <li>浏览 X/Twitter，来自屏蔽地区的推文将自动被过滤</li>
+        </ol>
+    </div>
+
+    <!-- 功能说明 -->
+    <div class="card">
+        <h2>功能说明</h2>
+
+        <h3>过滤模式</h3>
+        <table class="shortcut-table">
+            <thead>
+                <tr><th>模式</th><th>效果</th></tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><span class="badge">隐藏</span></td>
+                    <td>被屏蔽的推文从时间线中完全消失，无任何痕迹</td>
+                </tr>
+                <tr>
+                    <td><span class="badge">占位符</span></td>
+                    <td>显示一条细长提示条，标注被屏蔽的用户名和地区，点击「显示」按钮可查看原内容</td>
+                </tr>
+                <tr>
+                    <td><span class="badge">模糊</span></td>
+                    <td>推文内容被模糊化，鼠标悬停即可查看清晰内容，移开鼠标重新模糊</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <h3>控制面板标签页</h3>
+        <table class="shortcut-table">
+            <thead>
+                <tr><th>标签</th><th>功能</th></tr>
+            </thead>
+            <tbody>
+                <tr><td>地区</td><td>按大洲和子区域浏览、搜索并勾选要屏蔽的国家</td></tr>
+                <tr><td>已屏蔽</td><td>查看已选地区列表，可单独移除或一键清除</td></tr>
+                <tr><td>设置</td><td>切换过滤模式、调整查询上限、重置默认设置</td></tr>
+            </tbody>
+        </table>
+
+        <h3>状态指示</h3>
+        <table class="shortcut-table">
+            <thead>
+                <tr><th>指示器</th><th>含义</th></tr>
+            </thead>
+            <tbody>
+                <tr><td>绿色徽章（右下角）</td><td>显示已过滤的推文数量，点击可关闭</td></tr>
+                <tr><td>琥珀色徽章</td><td>查询配额暂时用尽，显示恢复倒计时，自动恢复后继续过滤</td></tr>
+            </tbody>
+        </table>
+    </div>
+
+    <!-- 支持的地区 -->
+    <div class="card">
+        <h2>支持的地区</h2>
+        <table class="shortcut-table">
+            <thead>
+                <tr><th>大洲</th><th>子区域</th><th>包含国家/地区</th></tr>
+            </thead>
+            <tbody>
+                <tr><td>亚洲</td><td>东亚</td><td>中国、香港、日本、韩国、台湾</td></tr>
+                <tr><td></td><td>东南亚</td><td>印度尼西亚、马来西亚、菲律宾、新加坡、泰国、越南</td></tr>
+                <tr><td></td><td>南亚</td><td>孟加拉国、印度、巴基斯坦</td></tr>
+                <tr><td></td><td>西亚</td><td>伊朗、伊拉克、以色列、沙特阿拉伯、土耳其、阿联酋</td></tr>
+                <tr><td>欧洲</td><td>西欧</td><td>奥地利、比利时、法国、德国、爱尔兰、荷兰、瑞士、英国</td></tr>
+                <tr><td></td><td>南欧</td><td>希腊、意大利、葡萄牙、西班牙</td></tr>
+                <tr><td></td><td>北欧</td><td>丹麦、芬兰、挪威、瑞典</td></tr>
+                <tr><td></td><td>东欧</td><td>捷克、波兰、罗马尼亚、俄罗斯、乌克兰</td></tr>
+                <tr><td>北美洲</td><td>北美</td><td>加拿大、墨西哥、美国</td></tr>
+                <tr><td>南美洲</td><td>南锥体</td><td>阿根廷、智利</td></tr>
+                <tr><td></td><td>安第斯</td><td>哥伦比亚、秘鲁、委内瑞拉</td></tr>
+                <tr><td></td><td>南美东部</td><td>巴西</td></tr>
+                <tr><td>非洲</td><td>北非</td><td>阿尔及利亚、埃及</td></tr>
+                <tr><td></td><td>西非</td><td>尼日利亚</td></tr>
+                <tr><td></td><td>南非</td><td>南非</td></tr>
+                <tr><td>大洋洲</td><td>澳新</td><td>澳大利亚、新西兰</td></tr>
+            </tbody>
+        </table>
+    </div>
+
+    <!-- FAQ -->
+    <div class="card">
+        <h2>常见问题</h2>
+
+        <div class="faq-item">
+            <div class="faq-q">为什么有些推文没有被过滤？</div>
+            <div class="faq-a">扩展基于用户资料中的「账户所在地」字段进行过滤。如果用户没有填写所在地信息，或者所在地不在你设置的屏蔽列表中，推文将不会被过滤。</div>
+        </div>
+
+        <div class="faq-item">
+            <div class="faq-q">过滤会影响 X/Twitter 的正常使用吗？</div>
+            <div class="faq-a">不会。扩展只读取页面内容，不会修改你的账户设置、发布推文或执行任何操作。关闭扩展后一切恢复正常。</div>
+        </div>
+
+        <div class="faq-item">
+            <div class="faq-q">为什么右下角显示琥珀色倒计时？</div>
+            <div class="faq-a">这是查询配额暂时用尽的提示。扩展需要查询用户的账户信息，X/Twitter 对查询频率有限制。配额会在倒计时结束后自动恢复，已缓存的用户不受影响。</div>
+        </div>
+
+        <div class="faq-item">
+            <div class="faq-q">关闭扩展开关后，过滤没有立即停止？</div>
+            <div class="faq-a">请尝试刷新 X/Twitter 页面。扩展的状态变更会在页面刷新后完全生效。</div>
+        </div>
+
+        <div class="faq-item">
+            <div class="faq-q">扩展会收集我的个人数据吗？</div>
+            <div class="faq-a">不会。所有数据都保存在你的浏览器本地（chrome.storage），不会发送到任何外部服务器。查询结果缓存仅用于避免重复请求，7 天后自动过期。</div>
+        </div>
+
+        <div class="faq-item">
+            <div class="faq-q">为什么切换过滤模式后没有变化？</div>
+            <div class="faq-a">设置变更后需要刷新 X/Twitter 页面才能完全生效。</div>
+        </div>
+
+        <div class="faq-item">
+            <div class="faq-q">扩展在无痕模式下能使用吗？</div>
+            <div class="faq-a">需要在 chrome://extensions 页面找到本扩展 → 点击「详情」→ 开启「在无痕模式下允许」。</div>
+        </div>
+    </div>
+
+</div>
+
+<!-- Footer -->
+<div class="footer">
+    <p>X Region Block · <a href="mailto:daxingluo88@gmail.com">daxingluo88@gmail.com</a></p>
+</div>
+
+<!-- Google 翻译 -->
+<div id="google_translate_element" style="display:none !important;"></div>
+<script>
+function googleTranslateElementInit() {
+    new google.translate.TranslateElement({
+        pageLanguage: "zh-CN",
+        autoDisplay: false
+    }, "google_translate_element");
+}
+
+document.getElementById("langSelect").addEventListener("change", function() {
+    var combo = document.querySelector(".goog-te-combo");
+    if (combo) {
+        combo.value = this.value;
+        combo.dispatchEvent(new Event("change"));
+    }
+});
+</script>
+<script src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
+
+</body>
+</html>
