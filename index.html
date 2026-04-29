@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>X Region Block - 使用帮助</title>
+    <title>X Region Block - Help</title>
     <style>
         * { margin: 0; padding: 0; box-sizing: border-box; }
 
@@ -252,12 +252,12 @@
 </head>
 <body>
 
-<!-- 翻译栏 -->
+<!-- Language bar -->
 <div class="translate-bar">
     <select id="langSelect" class="lang-select">
+        <option value="en">English</option>
         <option value="zh-CN">中文（简体）</option>
         <option value="zh-TW">中文（繁體）</option>
-        <option value="en">English</option>
         <option value="ja">日本語</option>
         <option value="ko">한국어</option>
         <option value="fr">Français</option>
@@ -322,165 +322,165 @@
         <circle cx="64" cy="64" r="3" fill="#fff"/>
     </svg>
     <h1>X Region Block</h1>
-    <p>按账户所在地过滤推文，净化你的时间线</p>
+    <p>Filter tweets by account location, clean up your timeline</p>
 </div>
 
-<!-- 主内容 -->
+<!-- Main content -->
 <div class="container">
 
-    <!-- 简介 -->
+    <!-- Introduction -->
     <div class="card">
-        <h2>扩展简介</h2>
-        <p style="background:#FFF8E7;border:1px solid #F0D060;border-radius:8px;padding:12px 16px;margin-bottom:16px;"><strong>本扩展提供免费试用期，试用期结束后将收取费用以维持服务运营。</strong></p>
-        <p>X Region Block 是一款 X/Twitter 时间线过滤工具。它会自动检测每条推文发布者的账户所在地，如果该地区在你设置的屏蔽列表中，推文将被自动过滤。</p>
+        <h2>About</h2>
+        <p style="background:#FFF8E7;border:1px solid #F0D060;border-radius:8px;padding:12px 16px;margin-bottom:16px;"><strong>This extension offers a free trial period. A fee will be charged after the trial ends to maintain service operations.</strong></p>
+        <p>X Region Block is a timeline filtering tool for X/Twitter. It automatically detects the account location of each tweet's author. If the location is in your block list, the tweet will be filtered automatically.</p>
         <ul class="feature-list" style="margin-top:16px;">
-            <li>支持按大洲、子区域选择屏蔽国家</li>
-            <li>三种过滤模式：完全隐藏 / 占位符 / 模糊效果</li>
-            <li>智能限流保护，自动调节查询速率</li>
-            <li>本地持久化缓存，可自定义缓存时长，已查询用户无需重复请求</li>
-            <li>只处理可视区域内的推文，不浪费资源</li>
+            <li>Select countries to block by continent and sub-region</li>
+            <li>Three filter modes: Hide / Placeholder / Blur</li>
+            <li>Smart rate limiting with adaptive query speed</li>
+            <li>Local persistent cache with customizable duration, no repeated queries for known users</li>
+            <li>Only processes visible tweets, no wasted resources</li>
         </ul>
     </div>
 
-    <!-- 设置步骤 -->
+    <!-- Quick Start -->
     <div class="card">
-        <h2>快速上手</h2>
+        <h2>Quick Start</h2>
         <ol class="steps">
-            <li>点击浏览器工具栏的扩展图标，打开控制面板</li>
-            <li>确保右上角的主开关处于「已启用」状态</li>
-            <li>切换到「地区」标签页，勾选你想要屏蔽的国家或地区</li>
-            <li>在同一页面下方选择过滤模式（隐藏 / 占位符 / 模糊）</li>
-            <li>浏览 X/Twitter，来自屏蔽地区的推文将自动被过滤</li>
+            <li>Click the extension icon in the browser toolbar to open the control panel</li>
+            <li>Make sure the master switch in the top right is set to "Enabled"</li>
+            <li>Switch to the "Regions" tab and check the countries you want to block</li>
+            <li>Choose a filter mode (Hide / Placeholder / Blur) at the bottom of the same page</li>
+            <li>Browse X/Twitter — tweets from blocked regions will be filtered automatically</li>
         </ol>
     </div>
 
-    <!-- 功能说明 -->
+    <!-- Features -->
     <div class="card">
-        <h2>功能说明</h2>
+        <h2>Features</h2>
 
-        <h3>过滤模式</h3>
+        <h3>Filter Modes</h3>
         <table class="shortcut-table">
             <thead>
-                <tr><th>模式</th><th>效果</th></tr>
+                <tr><th>Mode</th><th>Effect</th></tr>
             </thead>
             <tbody>
                 <tr>
-                    <td><span class="badge">隐藏</span></td>
-                    <td>被屏蔽的推文从时间线中完全消失，无任何痕迹</td>
+                    <td><span class="badge">Hide</span></td>
+                    <td>Blocked tweets are completely removed from the timeline with no trace</td>
                 </tr>
                 <tr>
-                    <td><span class="badge">占位符</span></td>
-                    <td>显示一条细长提示条，标注被屏蔽的用户名和地区，点击「显示」按钮可查看原内容</td>
+                    <td><span class="badge">Placeholder</span></td>
+                    <td>A slim indicator bar is shown with the blocked username and region. Click "Show" to reveal the original content</td>
                 </tr>
                 <tr>
-                    <td><span class="badge">模糊</span></td>
-                    <td>推文内容被模糊化，鼠标悬停即可查看清晰内容，移开鼠标重新模糊</td>
+                    <td><span class="badge">Blur</span></td>
+                    <td>Tweet content is blurred. Hover to view clearly, move away to blur again</td>
                 </tr>
             </tbody>
         </table>
 
-        <h3>控制面板标签页</h3>
+        <h3>Control Panel Tabs</h3>
         <table class="shortcut-table">
             <thead>
-                <tr><th>标签</th><th>功能</th></tr>
+                <tr><th>Tab</th><th>Function</th></tr>
             </thead>
             <tbody>
-                <tr><td>已屏蔽</td><td>查看已选地区数量和列表，可单独移除或一键清除</td></tr>
-                <tr><td>地区</td><td>按大洲和子区域浏览、搜索并勾选要屏蔽的国家；下方可设置过滤模式、缓存时长等</td></tr>
+                <tr><td>Blocked</td><td>View the count and list of blocked regions. Remove individually or clear all at once</td></tr>
+                <tr><td>Regions</td><td>Browse, search, and check countries to block by continent and sub-region. Set filter mode and cache duration below</td></tr>
             </tbody>
         </table>
 
-        <h3>数据缓存</h3>
+        <h3>Data Cache</h3>
         <p style="font-size:14px;color:var(--text-secondary);line-height:1.8;">
-            扩展会将查询过的用户地区信息保存在浏览器本地缓存中，避免重复查询。缓存越多，后续浏览时需要消耗的 API 配额就越少，扩展运行也会更加流畅。你可以在「地区」标签页底部的缓存设置中：
+            The extension saves queried user location data in your browser's local cache to avoid repeated queries. The more cache you have, the fewer API calls are needed, and the smoother the extension runs. In the cache settings at the bottom of the "Regions" tab, you can:
         </p>
         <ul class="feature-list">
-            <li>选择缓存时长：7 天 / 30 天 / 90 天 / 永久</li>
-            <li>查看当前缓存条数</li>
-            <li>手动清除全部缓存</li>
+            <li>Choose cache duration: 7 days / 30 days / 90 days / Permanent</li>
+            <li>View the current number of cached entries</li>
+            <li>Manually clear all cache</li>
         </ul>
 
-        <h3>状态指示</h3>
+        <h3>Status Indicator</h3>
         <table class="shortcut-table">
             <thead>
-                <tr><th>指示器</th><th>含义</th></tr>
+                <tr><th>Indicator</th><th>Meaning</th></tr>
             </thead>
             <tbody>
-                <tr><td>绿色徽章（页面右下角）</td><td>显示当前会话已过滤的推文数量，点击可关闭</td></tr>
+                <tr><td>Green badge (bottom right)</td><td>Shows the number of filtered tweets in the current session. Click to dismiss</td></tr>
             </tbody>
         </table>
     </div>
 
-    <!-- 支持的地区 -->
+    <!-- Supported Regions -->
     <div class="card">
-        <h2>支持的地区</h2>
+        <h2>Supported Regions</h2>
         <table class="shortcut-table">
             <thead>
-                <tr><th>大洲</th><th>子区域</th><th>包含国家/地区</th></tr>
+                <tr><th>Continent</th><th>Sub-region</th><th>Countries / Regions</th></tr>
             </thead>
             <tbody>
-                <tr><td>亚洲</td><td>东亚</td><td>中国、香港、日本、韩国、台湾</td></tr>
-                <tr><td></td><td>东南亚</td><td>印度尼西亚、马来西亚、菲律宾、新加坡、泰国、越南</td></tr>
-                <tr><td></td><td>南亚</td><td>孟加拉国、印度、巴基斯坦</td></tr>
-                <tr><td></td><td>西亚</td><td>伊朗、伊拉克、以色列、沙特阿拉伯、土耳其、阿联酋</td></tr>
-                <tr><td>欧洲</td><td>西欧</td><td>奥地利、比利时、法国、德国、爱尔兰、荷兰、瑞士、英国</td></tr>
-                <tr><td></td><td>南欧</td><td>希腊、意大利、葡萄牙、西班牙</td></tr>
-                <tr><td></td><td>北欧</td><td>丹麦、芬兰、挪威、瑞典</td></tr>
-                <tr><td></td><td>东欧</td><td>捷克、波兰、罗马尼亚、俄罗斯、乌克兰</td></tr>
-                <tr><td>北美洲</td><td>北美</td><td>加拿大、墨西哥、美国</td></tr>
-                <tr><td>南美洲</td><td>南锥体</td><td>阿根廷、智利</td></tr>
-                <tr><td></td><td>安第斯</td><td>哥伦比亚、秘鲁、委内瑞拉</td></tr>
-                <tr><td></td><td>南美东部</td><td>巴西</td></tr>
-                <tr><td>非洲</td><td>北非</td><td>阿尔及利亚、埃及</td></tr>
-                <tr><td></td><td>西非</td><td>尼日利亚</td></tr>
-                <tr><td></td><td>南非</td><td>南非</td></tr>
-                <tr><td>大洋洲</td><td>澳新</td><td>澳大利亚、新西兰</td></tr>
+                <tr><td>Asia</td><td>East Asia</td><td>China, Hong Kong, Japan, South Korea, Taiwan</td></tr>
+                <tr><td></td><td>Southeast Asia</td><td>Indonesia, Malaysia, Philippines, Singapore, Thailand, Vietnam</td></tr>
+                <tr><td></td><td>South Asia</td><td>Bangladesh, India, Pakistan</td></tr>
+                <tr><td></td><td>West Asia</td><td>Iran, Iraq, Israel, Saudi Arabia, Turkey, UAE</td></tr>
+                <tr><td>Europe</td><td>Western Europe</td><td>Austria, Belgium, France, Germany, Ireland, Netherlands, Switzerland, United Kingdom</td></tr>
+                <tr><td></td><td>Southern Europe</td><td>Greece, Italy, Portugal, Spain</td></tr>
+                <tr><td></td><td>Northern Europe</td><td>Denmark, Finland, Norway, Sweden</td></tr>
+                <tr><td></td><td>Eastern Europe</td><td>Czech Republic, Poland, Romania, Russia, Ukraine</td></tr>
+                <tr><td>North America</td><td>Northern America</td><td>Canada, Mexico, United States</td></tr>
+                <tr><td>South America</td><td>Southern Cone</td><td>Argentina, Chile</td></tr>
+                <tr><td></td><td>Andean</td><td>Colombia, Peru, Venezuela</td></tr>
+                <tr><td></td><td>Eastern South America</td><td>Brazil</td></tr>
+                <tr><td>Africa</td><td>Northern Africa</td><td>Algeria, Egypt</td></tr>
+                <tr><td></td><td>Western Africa</td><td>Nigeria</td></tr>
+                <tr><td></td><td>Southern Africa</td><td>South Africa</td></tr>
+                <tr><td>Oceania</td><td>Australia & NZ</td><td>Australia, New Zealand</td></tr>
             </tbody>
         </table>
     </div>
 
     <!-- FAQ -->
     <div class="card">
-        <h2>常见问题</h2>
+        <h2>FAQ</h2>
 
         <div class="faq-item">
-            <div class="faq-q">为什么有些推文没有被过滤？</div>
-            <div class="faq-a">扩展基于用户资料中的「账户所在地」字段进行过滤。如果用户没有填写所在地信息，或者所在地不在你设置的屏蔽列表中，推文将不会被过滤。</div>
+            <div class="faq-q">Why are some tweets not filtered?</div>
+            <div class="faq-a">The extension filters based on the "Account based in" field in user profiles. If a user hasn't set their location, or their location isn't in your block list, their tweets won't be filtered.</div>
         </div>
 
         <div class="faq-item">
-            <div class="faq-q">过滤会影响 X/Twitter 的正常使用吗？</div>
-            <div class="faq-a">不会。扩展只读取页面内容，不会修改你的账户设置、发布推文或执行任何操作。关闭扩展后一切恢复正常。</div>
+            <div class="faq-q">Does filtering affect normal use of X/Twitter?</div>
+            <div class="faq-a">No. The extension only reads page content. It doesn't modify your account settings, post tweets, or perform any actions. Everything returns to normal after disabling the extension.</div>
         </div>
 
         <div class="faq-item">
-            <div class="faq-q">为什么有些推文需要等一会儿才被过滤？</div>
-            <div class="faq-a">扩展需要查询用户的账户所在地信息，X/Twitter 对查询频率有限制（每 15 分钟约 50 次）。扩展会自动调节查询速率，并在缓存积累后越来越快。建议保持较长的缓存时长以获得更流畅的体验。</div>
+            <div class="faq-q">Why do some tweets take a moment to get filtered?</div>
+            <div class="faq-a">The extension needs to query each user's account location. X/Twitter limits query frequency (approximately 50 requests per 15 minutes). The extension automatically adjusts query speed and gets faster as the cache builds up. Keeping a longer cache duration is recommended for a smoother experience.</div>
         </div>
 
         <div class="faq-item">
-            <div class="faq-q">关闭扩展开关后，过滤没有立即停止？</div>
-            <div class="faq-a">请尝试刷新 X/Twitter 页面。扩展的状态变更会在页面刷新后完全生效。</div>
+            <div class="faq-q">After turning off the extension, filtering doesn't stop immediately?</div>
+            <div class="faq-a">Try refreshing the X/Twitter page. Setting changes take full effect after a page refresh.</div>
         </div>
 
         <div class="faq-item">
-            <div class="faq-q">扩展会收集我的个人数据吗？</div>
-            <div class="faq-a">不会。所有数据都保存在你的浏览器本地（chrome.storage），不会发送到任何外部服务器。查询结果缓存仅用于避免重复请求，过期后自动清除。</div>
+            <div class="faq-q">Does the extension collect my personal data?</div>
+            <div class="faq-a">No. All data is stored locally in your browser (chrome.storage) and never sent to any external server. Cached query results are used only to avoid repeated requests and are automatically cleared when expired.</div>
         </div>
 
         <div class="faq-item">
-            <div class="faq-q">清除缓存会有什么影响？</div>
-            <div class="faq-a">清除缓存后，之前查询过的用户信息会被删除，下次遇到相同用户的推文时需要重新查询。这会消耗更多的 API 配额，但不会影响扩展的正常使用。</div>
+            <div class="faq-q">What happens if I clear the cache?</div>
+            <div class="faq-a">Clearing the cache deletes previously queried user information. The next time you encounter the same user's tweets, a new query will be needed. This uses more API quota but doesn't affect normal extension functionality.</div>
         </div>
 
         <div class="faq-item">
-            <div class="faq-q">为什么切换过滤模式后没有变化？</div>
-            <div class="faq-a">设置变更后需要刷新 X/Twitter 页面才能完全生效。</div>
+            <div class="faq-q">Why doesn't switching filter modes take effect?</div>
+            <div class="faq-a">Setting changes require a page refresh on X/Twitter to take full effect.</div>
         </div>
 
         <div class="faq-item">
-            <div class="faq-q">扩展在无痕模式下能使用吗？</div>
-            <div class="faq-a">需要在 chrome://extensions 页面找到本扩展 → 点击「详情」→ 开启「在无痕模式下允许」。</div>
+            <div class="faq-q">Can I use the extension in Incognito mode?</div>
+            <div class="faq-a">Go to chrome://extensions, find this extension, click "Details", and enable "Allow in Incognito".</div>
         </div>
     </div>
 
@@ -491,12 +491,12 @@
     <p>X Region Block · <a href="mailto:daxingluo88@gmail.com">daxingluo88@gmail.com</a></p>
 </div>
 
-<!-- Google 翻译 -->
+<!-- Google Translate -->
 <div id="google_translate_element" style="display:none !important;"></div>
 <script>
 function googleTranslateElementInit() {
     new google.translate.TranslateElement({
-        pageLanguage: "zh-CN",
+        pageLanguage: "en",
         autoDisplay: false
     }, "google_translate_element");
 }
